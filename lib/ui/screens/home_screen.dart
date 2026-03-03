@@ -10,6 +10,7 @@ import '../../logic/theme/theme_cubit.dart';
 import '../widgets/country_list_item.dart';
 import '../widgets/shimmer_loader.dart';
 import 'detail_screen.dart';
+import '../widgets/error_display.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -129,19 +130,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     );
                   } else if (state is HomeError) {
-                    return Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(state.message),
-                          const SizedBox(height: 16),
-                          ElevatedButton(
-                            onPressed: () =>
-                                context.read<HomeCubit>().fetchCountries(),
-                            child: const Text('Retry'),
-                          ),
-                        ],
-                      ),
+                    return ErrorDisplay(
+                      message: state.message,
+                      onRetry: () => context.read<HomeCubit>().fetchCountries(),
                     );
                   }
                   return const SizedBox.shrink();
