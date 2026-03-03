@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../services/api_service.dart';
 import 'home_state.dart';
+import '../../core/error_handler.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final ApiService _apiService;
@@ -16,28 +17,21 @@ class HomeCubit extends Cubit<HomeState> {
         filteredCountries: countries,
       ));
     } catch (e) {
-      emit(HomeError(e.toString()));
+      emit(HomeError(ErrorHandler.getMessage(e)));
     }
   }
 
   void filterCountries(String query) {
     if (state is HomeLoaded) {
       final currentState = state as HomeLoaded;
-      if (query.isEmpty) {
-        emit(currentState.copyWith(
-          filteredCountries: currentState.countries,
-          searchQuery: '',
-        ));
-      } else {
-        final filtered = currentState.countries
-            .where((country) =>
-                country.name.toLowerCase().contains(query.toLowerCase()))
-            .toList();
-        emit(currentState.copyWith(
-          filteredCountries: filtered,
-          searchQuery: query,
-        ));
-      }
+      final filtered = currentState.countries
+          .where((country) =>
+              country.name.toLowerCase().contains(query.toLowerCase()))
+          .toList();
+      emit(currentState.copyWith(
+        filteredCountries: filtered,
+        searchQuery: query,
+      ));
     }
   }
 }
