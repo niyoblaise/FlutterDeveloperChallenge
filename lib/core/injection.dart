@@ -5,6 +5,7 @@ import '../repositories/favorites_repository.dart';
 import '../logic/home/home_cubit.dart';
 import '../logic/detail/detail_cubit.dart';
 import '../logic/favorites/favorites_cubit.dart';
+import '../logic/theme/theme_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -22,4 +23,5 @@ Future<void> init() async {
   sl.registerFactory(() => HomeCubit(sl()));
   sl.registerFactory(() => DetailCubit(sl()));
   sl.registerFactory(() => FavoritesCubit(sl()));
+  sl.registerLazySingleton(() => ThemeCubit());
 }
