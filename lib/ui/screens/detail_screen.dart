@@ -5,6 +5,8 @@ import '../../core/injection.dart';
 import '../../logic/detail/detail_cubit.dart';
 import '../../logic/detail/detail_state.dart';
 
+import '../widgets/error_display.dart';
+
 class DetailScreen extends StatelessWidget {
   final String cca2;
   final String name;
@@ -121,19 +123,9 @@ class DetailScreen extends StatelessWidget {
                 ),
               );
             } else if (state is DetailError) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(state.message),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () =>
-                          context.read<DetailCubit>().fetchCountryDetails(cca2),
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
+              return ErrorDisplay(
+                message: state.message,
+                onRetry: () => context.read<DetailCubit>().fetchCountryDetails(cca2),
               );
             }
             return const SizedBox.shrink();
