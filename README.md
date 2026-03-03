@@ -42,7 +42,7 @@ We chose **BLoC (Business Logic Component)** using **Cubit** for its predictabil
 ### Steps
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/niyoblaise/FlutterDeveloperChallenge
    cd a2sv_project
    ```
 
